@@ -1,0 +1,11 @@
+vault_address      = "http://localhost:8200"
+vault_path         = "iac-cloudflare"
+vault_type         = "kv-v2"
+vault_description  = "My Cloudflare account IaC vault"
+auth_backend       = "token"
+entity_name        = "iac_cloudflare-user"
+entity_description = "User needed to access the local vault of my cloudflare iac"
+group_description  = "Group to manage access on my cloudflare vault"
+group_type         = "internal"
+token_renewable    = true
+token_no_parent    = true
