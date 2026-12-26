@@ -1,17 +1,21 @@
-variable "vault_url" {
-  description = "The Vault address"
+variable "infisical_host" {
+  description = "The Infisical host URL"
+  type        = string
+  default     = "https://eu.infisical.com"
+}
+
+variable "infisical_workspace_id" {
+  description = "The Infisical project (workspace) ID holding the Cloudflare secrets"
   type        = string
 }
 
-variable "vault_token" {
-  description = "The Vault API token"
+variable "infisical_env_slug" {
+  description = "The Infisical environment slug to read secrets from"
   type        = string
-  sensitive   = true
+  default     = "prod"
 }
 
-variable "vault_name" {
-  description = "The Vault name"
+variable "infisical_vps_project_id" {
+  description = "The Infisical project (workspace) ID of the VPS project, where the CNPG R2 credentials are written"
   type        = string
-  sensitive   = true
 }
-

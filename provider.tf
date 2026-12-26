@@ -4,9 +4,9 @@ terraform {
       source  = "cloudflare/cloudflare"
       version = "~> 5.0"
     }
-    vault = {
-      source  = "hashicorp/vault"
-      version = "~> 4.3"
+    infisical = {
+      source  = "infisical/infisical"
+      version = "~> 0.20"
     }
   }
 }
@@ -15,8 +15,7 @@ provider "cloudflare" {
   api_token = local.cloudflare_api
 }
 
-provider "vault" {
-  address          = var.vault_url
-  token            = var.vault_token
-  skip_child_token = true
+# Auth comes from the INFISICAL_TOKEN env var (set from `infisical login`; see CLAUDE.md).
+provider "infisical" {
+  host = var.infisical_host
 }
